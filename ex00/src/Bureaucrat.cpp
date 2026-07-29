@@ -6,7 +6,7 @@
 /*   By: ibrouin- <ibrouin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 18:10:10 by ibrouin-          #+#    #+#             */
-/*   Updated: 2026/07/29 12:55:40 by ibrouin-         ###   ########.fr       */
+/*   Updated: 2026/07/29 18:13:53 by ibrouin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,12 @@
 #include <iostream>
 #include "Bureaucrat.hpp"
 
-void	test1()
+void	Bureaucrat::check_grade(Bureaucrat const &src) const
 {
-	try
-	{
-		if ()
-			throw std::exception();
-		else
-			std::cout << "hihi" << std::endl;
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
-	
+	if (src.getGrade() > 150)
+		throw Bureaucrat::GradeTooLowException();
+	if (src.getGrade() < 1)
+		throw Bureaucrat::GradeTooHighException();
 }
 
 Bureaucrat::Bureaucrat( void )
@@ -42,8 +34,9 @@ Bureaucrat::~Bureaucrat()
 
 Bureaucrat::Bureaucrat(const std::string &name, const int &grade) : _name(name)
 {
-	std::cout << "Bureaucrat Constructor called" << std::endl;
 	this->_grade = grade;
+	check_grade(*this);
+	std::cout << "Bureaucrat Constructor called" << std::endl;
 }
 
 Bureaucrat::Bureaucrat(Bureaucrat const &src) : _name(src._name)
@@ -73,15 +66,17 @@ int const &Bureaucrat::getGrade() const
 void	Bureaucrat::incr_grade( void )
 {
     this->_grade --;
+	check_grade(*this);
 }
 
 void	Bureaucrat::decr_grade( void )
 {
-    this->_grade ++;
+	this->_grade ++;
+	check_grade(*this);
 }
 
 std::ostream &operator<<( std::ostream &o, Bureaucrat const &rhs )
 {
-    o << rhs.getName() << ", bureaucrat grade " << rhs.getGrade() << std::endl;
+    o << rhs.getName() << ", bureaucrat grade " << rhs.getGrade();
     return (o);
 }

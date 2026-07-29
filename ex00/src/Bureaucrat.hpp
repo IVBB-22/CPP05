@@ -6,7 +6,7 @@
 /*   By: ibrouin- <ibrouin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 18:10:05 by ibrouin-          #+#    #+#             */
-/*   Updated: 2026/07/29 12:54:44 by ibrouin-         ###   ########.fr       */
+/*   Updated: 2026/07/29 18:05:49 by ibrouin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ class Bureaucrat
 		const std::string	_name;
 		int					_grade;
 		Bureaucrat( void );
+		void	check_grade(Bureaucrat const &src) const;
 	public:
 		~Bureaucrat();
 		Bureaucrat( const std::string &name, const int &grade);
@@ -31,20 +32,20 @@ class Bureaucrat
 		int const &getGrade() const;
 		void	incr_grade( void );
 		void	decr_grade( void );
-		class GradeTooHighException
-		{
-		public:
-			virtual const char * what() const throw()
-			{
-				return ("grade over 150");
-			}
-		};
-		class GradeToolowException
+		class GradeTooHighException : public std::exception
 		{
 		public:
 			virtual const char * what() const throw()
 			{
 				return ("grade under 1");
+			}
+		};
+		class GradeTooLowException : public std::exception
+		{
+		public:
+			virtual const char * what() const throw()
+			{
+				return ("grade over 150");
 			}
 		};
 };
