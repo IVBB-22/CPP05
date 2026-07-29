@@ -6,13 +6,29 @@
 /*   By: ibrouin- <ibrouin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 18:10:10 by ibrouin-          #+#    #+#             */
-/*   Updated: 2026/07/28 18:44:28 by ibrouin-         ###   ########.fr       */
+/*   Updated: 2026/07/29 12:55:40 by ibrouin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <string>
 #include <iostream>
 #include "Bureaucrat.hpp"
+
+void	test1()
+{
+	try
+	{
+		if ()
+			throw std::exception();
+		else
+			std::cout << "hihi" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+	
+}
 
 Bureaucrat::Bureaucrat( void )
 {
@@ -66,6 +82,6 @@ void	Bureaucrat::decr_grade( void )
 
 std::ostream &operator<<( std::ostream &o, Bureaucrat const &rhs )
 {
-    o << rhs._name << ", bureaucrat grade " << rhs._grade << std::endl;
+    o << rhs.getName() << ", bureaucrat grade " << rhs.getGrade() << std::endl;
     return (o);
 }
