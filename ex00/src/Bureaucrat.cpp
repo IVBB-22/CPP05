@@ -6,7 +6,7 @@
 /*   By: ibrouin- <ibrouin-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 18:10:10 by ibrouin-          #+#    #+#             */
-/*   Updated: 2026/07/29 18:13:53 by ibrouin-         ###   ########.fr       */
+/*   Updated: 2026/07/29 22:28:10 by ibrouin-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,17 @@ Bureaucrat::Bureaucrat(const std::string &name, const int &grade) : _name(name)
 
 Bureaucrat::Bureaucrat(Bureaucrat const &src) : _name(src._name)
 {
-	std::cout << "Bureaucrat Copy constructor called" << std::endl;
 	this->_grade = src._grade;
+	check_grade(*this);
+	std::cout << "Bureaucrat Copy constructor called" << std::endl;
 }
 
 Bureaucrat &Bureaucrat::operator=(Bureaucrat const &rhs)
 {
-	std::cout << "Bureaucrat Copy assignment operator called" << std::endl;
 	//this->_name = rhs._name;
 	this->_grade = rhs._grade;
+	check_grade(*this);
+	std::cout << "Bureaucrat Copy assignment operator called" << std::endl;
 	return (*this);
 }
 
@@ -65,14 +67,17 @@ int const &Bureaucrat::getGrade() const
 
 void	Bureaucrat::incr_grade( void )
 {
-    this->_grade --;
-	check_grade(*this);
+	if (this->_grade - 1 < 1)
+		throw Bureaucrat::GradeTooHighException();
+	else
+    	this->_grade --;
 }
 
 void	Bureaucrat::decr_grade( void )
 {
+	if (this->_grade + 1 > 150)
+		throw Bureaucrat::GradeTooLowException();
 	this->_grade ++;
-	check_grade(*this);
 }
 
 std::ostream &operator<<( std::ostream &o, Bureaucrat const &rhs )
